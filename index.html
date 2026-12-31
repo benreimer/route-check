@@ -92,8 +92,8 @@
   <body>
     <h1>Route check</h1>
     <p>
-      This asks a free route service for a few drives between Ohio cities, to see whether it works from this phone. It
-      doesn’t use your location.
+      This asks a free route service for a few drives, to see whether it works from this phone. It doesn’t use your
+      location.
     </p>
     <button id="go" type="button">Start the check</button>
     <p id="answer" role="status"></p>
@@ -206,11 +206,13 @@
         Mansfield: [40.766, -82.532],
         Marietta: [39.423, -81.446],
         Toledo: [41.664, -83.582],
+        Indianapolis: [39.768, -86.158],
       };
       const MAIN = 'https://router.project-osrm.org/route/v1/driving/';
       const SPARE = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
       // least and most: miles that make sense for that drive
       const CHECKS = [
+        {name: 'Into the next state', stops: ['Columbus', 'Indianapolis'], least: 160, most: 210},
         {name: 'A whole drive', stops: ['Columbus', 'Cleveland'], least: 125, most: 165},
         {name: 'The same drive, in less detail', stops: ['Columbus', 'Cleveland'], least: 125, most: 165, rough: true},
         {name: 'A drive across the state', stops: ['Toledo', 'Marietta'], least: 200, most: 300},
@@ -288,7 +290,7 @@
         return {
           ok: miles >= check.least && miles <= check.most && near.length > 1,
           says: `${Math.round(miles)} miles, ${Math.floor(minutes / 60)} h ${minutes % 60} min of driving.`,
-          near: `${near.length} courthouses within ${WITHIN} miles: ${near.join(', ')}`,
+          near: `${near.length} Ohio courthouses within ${WITHIN} miles: ${near.join(', ')}`,
           size: `Answered in ${seconds()} s. ${Math.round(new Blob([text]).size / 1024)} KB, ${route.geometry.coordinates.length.toLocaleString('en-US')} points.`,
         };
       }
